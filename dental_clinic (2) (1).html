@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smilix Dental Care - Clinic Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-blue: #0A7BFF; /* Brighter, more vibrant blue */
+            --secondary-green: #2ECC71; /* Modern green */
+            --text-dark: #2c3e50;
+            --text-medium: #495057;
+            --text-light: #6c757d;
+            --bg-light: #F8F9FA; /* Very light background */
+            --bg-card: #ffffff;
+            --border-light: #e9ecef;
+            --shadow-light: rgba(0,0,0,0.06);
+            --shadow-medium: rgba(0,0,0,0.12);
+            --shadow-strong: rgba(0,0,0,0.20);
+            --accent-yellow: #FFD100; /* More intense yellow */
+            --error-red: #E74C3C;
+            --success-green: #27AE60;
+        }
+
+        html, body {
+            height: 100%; /* Ensure html and body take full height */
+            min-height: 100vh; /* Ensure it covers at least the full viewport height */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: transparent; /* Explicitly set to transparent to ensure image shows */
+            color: var(--text-dark);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-image: url('woman-looking-shoulder-carefree-smiling-gazing-with-thoughtful-romantic-smile-standing-t-shirt-white.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .container {
+            max-width: 1280px; /* Slightly wider container */
+            margin: 0 auto;
+            padding: 30px;
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            font-weight: 900; /* Bolder headings */
+            margin-top: 0;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Add text shadow for readability */
+        }
+        p {
+            margin-bottom: 1.6em;
+            font-size: 1.08em; /* Slightly larger paragraph text */
+            color: var(--text-medium);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Add text shadow for readability */
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 18px;
+            padding-left: 40px; /* More space for icon */
+            position: relative;
+            font-size: 1.15em; /* Larger list items */
+            color: var(--text-medium);
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Add text shadow for readability */
+        }
+        ul li::before {
+            content: '✓';
+            font-family: 'Poppins', sans-serif; /* Using a font that supports bold checkmark */
+            font-weight: 700;
+            color: var(--secondary-green);
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+            top: 0;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.05); /* Even more transparent background */
+            padding: 25px 0;
+            box-shadow: 0 6px 20px var(--shadow-light);
+            margin-bottom: 80px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+        header .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2em;
+            font-weight: 900;
+            color: var(--primary-blue);
+            text-align: center;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(227, 249, 255, 0.05), rgba(249, 227, 241, 0.05)); /* Even more transparent gradient */
+            padding: 140px 40px;
+            text-align: center;
+            border-radius: 30px;
+            margin-bottom: 80px;
+            box-shadow: 0 20px 50px var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            background-size: 200% 200%;
+            animation: gradientAnimation 15s ease infinite alternate;
+        }
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 L 0 50" fill="none" stroke="%23000000" stroke-width="0.5" opacity="0.08"/></pattern><rect width="100%" height="100%" fill="url(%23grid)" /></svg>');
+            opacity: 0.4;
+            z-index: 1;
+        }
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6em; /* Even larger heading */
+            margin-bottom: 30px;
+            color: var(--primary-blue);
+            line-height: 1.05;
+            font-weight: 900;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.2);
+        }
+        .hero .subtitle {
+            font-size: 2.8em; /* Larger subtitle */
+            color: var(--text-dark);
+            margin-bottom: 60px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+        }
+        .hero .rating-info {
+            font-size: 2em; /* Larger rating info */
+            color: var(--text-light);
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .hero .rating {
+            color: var(--accent-yellow);
+            font-weight: 700;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero .rating::before {
+            content: '⭐';
+            font-size: 1.2em;
+        }
+        .hero .action-button {
+            display: inline-block;
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 25px 55px; /* Larger button */
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.8em; /* Larger button text */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 12px 35px rgba(46, 204, 113, 0.5);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .hero .action-button:hover {
+            background-color: #28a367;
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 18px 45px rgba(46, 204, 113, 0.7);
+        }
+        .hero-image {
+            width: 100%; /* Make image responsive */
+            max-width: 600px; /* Limit max width */
+            height: auto;
+            margin-top: 60px; /* Space above the image */
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 5px solid white;
+        }
+
+        /* Section Styling */
+        .section-card {
+            background-color: rgba(255, 255, 255, 0.05); /* Even more transparent background */
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px var(--shadow-light);
+            margin-bottom: 60px;
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 55px var(--shadow-medium);
+        }
+        .section-card h2 {
+            font-size: 3.5em; /* Larger section titles */
+            margin-bottom: 40px;
+            border-bottom: 5px solid #f0f0f0;
+            padding-bottom: 30px;
+            color: var(--primary-blue);
+            text-align: center;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Add text shadow for readability */
+        }
+
+        /* Key Details Specific */
+        .key-details ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Wider columns */
+            gap: 45px;
+            margin-top: 40px;
+        }
+        .key-details ul li {
+            background-color: rgba(248, 249, 250, 0.05); /* Even more transparent background */
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 10px 25px var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+            padding-left: 40px; /* Reset padding for proper centering */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+        .key-details ul li:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px var(--shadow-medium);
+        }
+        .key-details ul li strong {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.5em; /* Larger strong text */
+            margin-bottom: 8px;
+        }
+        .status-closed,
+        .status-open {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.4em; /* Larger status text */
+        }
+        .status-closed {
+            color: var(--error-red);
+        }
+        .status-closed::before {
+            content: '🔴';
+            font-size: 1.2em;
+        }
+        .status-open {
+            color: var(--success-green);
+        }
+        .status-open::before {
+            content: '🟢';
+            font-size: 1.2em;
+        }
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 20px 45px; /* Larger phone button */
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.4em; /* Larger phone button text */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(10, 123, 255, 0.4);
+            margin-top: 30px;
+        }
+        .phone-link:hover {
+            background-color: #086acb;
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(10, 123, 255, 0.6);
+        }
+        .phone-icon::before {
+            content: '📞';
+            font-size: 1.5em;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .review-card {
+            background-color: rgba(248, 249, 250, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow-light);
+            border: 1px solid #e9ecef;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px var(--shadow-medium);
+        }
+        .review-card p {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            text-shadow: none;
+        }
+        .reviewer-info {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .reviewer-info::before {
+            content: '👤'; /* User icon */
+            font-size: 1.2em;
+        }
+        .review-date {
+            font-size: 0.9em;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        .review-rating {
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 70px 30px;
+            background-color: rgba(44, 62, 80, 0.1); /* Even more transparent background */
+            color: #e0e0e0;
+            margin-top: 100px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            box-shadow: 0 -10px 30px var(--shadow-light);
+        }
+        footer p {
+            margin: 0;
+            color: #bdbdbd;
+            font-size: 1em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 5.5em;
+            }
+            .hero .subtitle {
+                font-size: 2.5em;
+            }
+        }
+        @media (max-width: 992px) {
+            .container {
+                padding: 20px;
+            }
+            .hero h1 {
+                font-size: 4.5em;
+            }
+            .hero .subtitle {
+                font-size: 2.2em;
+            }
+            .hero .action-button {
+                padding: 20px 45px;
+                font-size: 1.6em;
+            }
+            .section-card h2 {
+                font-size: 3em;
+            }
+            .key-details ul {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+            .phone-link {
+                padding: 18px 40px;
+                font-size: 1.3em;
+            }
+            .reviews-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.8em;
+            }
+            .hero .subtitle {
+                font-size: 1.8em;
+            }
+            .hero .rating-info {
+                font-size: 1.6em;
+            }
+            .hero .action-button {
+                padding: 18px 35px;
+                font-size: 1.4em;
+            }
+            .section-card h2 {
+                font-size: 2.5em;
+            }
+            .key-details ul {
+                grid-template-columns: 1fr;
+            }
+            .key-details ul li {
+                padding: 30px;
+            }
+            .phone-link {
+                padding: 15px 30px;
+                font-size: 1.2em;
+            }
+            footer {
+                padding: 50px 25px;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            header .logo {
+                font-size: 2.5em;
+            }
+            .hero h1 {
+                font-size: 3em;
+            }
+            .hero .subtitle {
+                font-size: 1.5em;
+            }
+            .hero .action-button {
+                padding: 15px 25px;
+                font-size: 1.2em;
+            }
+            .section-card h2 {
+                font-size: 2em;
+            }
+            ul li {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Smilix Dental Care</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Your Journey to a Brighter Smile Starts Here</h1>
+            <p class="subtitle">Experience compassionate and cutting-edge dental care in Negombo.</p>
+            <p class="rating-info">
+                Trusted by our patients: <span class="rating">4.3/5</span> based on 12 verified reviews.
+            </p>
+            <a href="#key-details" class="action-button">Discover Our Services</a>
+        </section>
+
+        <section class="section-card key-details" id="key-details">
+            <h2>Essential Clinic Details</h2>
+            <ul>
+                <li><strong>Reach Us:</strong> <a href="tel:0714163710" class="phone-link"><span class="phone-icon"></span> 071 416 3710</a></li>
+                <li><strong>Current Status:</strong> <span class="status-closed">Closed Now</span>; Reopens Monday at 4:30 PM</li>
+                <li><strong>Our Location:</strong> Thelwatta, Negombo</li>
+            </ul>
+        </section>
+
+        <section class="section-card">
+            <h2>Considering Your Dental Health</h2>
+            <p>Making an informed choice for your dental care is paramount. We encourage you to consider the following:</p>
+            <ul>
+                <li>Review recent patient testimonials to understand diverse experiences at our clinic.</li>
+                <li>Evaluate factors suchs as clinic hygiene, pain management protocols, pricing transparency, and post-treatment care.</li>
+                <li>Confirm the expertise of our dentists for your specific procedural needs (e.g., advanced extractions, root canal therapy, dental implants, orthodontic solutions).</li>
+                <li>We recommend contacting us beforehand to inquire about appointment availability and any associated consultation fees.</li>
+            </ul>
+        </section>
+
+        <section class="section-card">
+            <h2>How We Can Further Assist Your Journey</h2>
+            <p>Our commitment extends beyond your visit. We're ready to support you with:</p>
+            <ul>
+                <li>Detailed comparisons between our clinic and other highly-rated dental practices in the Negombo region.</li>
+                <li>Assistance in locating emergency dental care facilities available today for urgent situations.</li>
+                <li>Guidance on finding specialized dental professionals, including orthodontists, oral surgeons, and pediatric dentists.</li>
+                <li>Helping you formulate crucial questions to ask before committing to any dental procedure.</li>
+            </ul>
+        </section>
+
+        <section class="section-card reviews-section" id="reviews-section">
+            <h2>What Our Patients Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Very Good Dentist in Negombo. Highly recommended, Doing good and professional job. Reasonable charges. Modern and latest equipments. Nice place .</p>
+                    <div class="reviewer-info">Kumara Senarath</div>
+                    <div class="review-date">2 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Highly recommended. One of the best Dental clinics at Negombo. Reasonable prices. Quality treatment.</p>
+                    <div class="reviewer-info">Lankan Flight Simulator</div>
+                    <div class="review-date">3 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>I recommend this place, very kind and friendly services, reasonable prices for surgeries.</p>
+                    <div class="reviewer-info">Imran Me</div>
+                    <div class="review-date">7 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Good Dentist . Reasonable price nice place.</p>
+                    <div class="reviewer-info">Manjula Kumara</div>
+                    <div class="review-date">3 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Very popular surgery dentist in negombo</p>
+                    <div class="reviewer-info">Omar Daba</div>
+                    <div class="review-date">8 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Nice dental and nice place</p>
+                    <div class="reviewer-info">Dinesh Bandaranayake</div>
+                    <div class="review-date">3 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Nice Dental surgery .......</p>
+                    <div class="reviewer-info">Buddhika padmalal</div>
+                    <div class="review-date">3 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Review by Surangika Ayanthi</p>
+                    <div class="reviewer-info">Surangika Ayanthi</div>
+                    <div class="review-date">10 months ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Review by Anoma Heenpendala</p>
+                    <div class="reviewer-info">Anoma Heenpendala</div>
+                    <div class="review-date">4 years ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p>Review by Deepal Jayamaha</p>
+                    <div class="reviewer-info">Deepal Jayamaha</div>
+                    <div class="review-date">4 years ago</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Smilix Dental Care. All rights reserved. | Passionately Crafted for Your Smile</p>
+        </div>
+    </footer>
+</body>
+</html>
